@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>장미가 젖는 밤</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="start-screen">
+
+   <div class="game-label">ORIGINAL GAME</div>
+
+
+
+  <div class="script-title">
+    Rose Night
+  </div>
+
+  <h1 class="game-title">
+    장미가<br>
+    젖는 밤
+  </h1>
+</div>
+
+   <p class="subtitle">
+  ROSE NIGHT
+</p>
+
+<div class="subtitle-ornament">
+  <span></span>
+  <i>◇</i>
+  <span></span>
+</div>
+
+<button id="startButton">
+  <span class="button-diamond">◇</span>
+  <span class="button-text">GAME START</span>
+  <span class="button-diamond">◇</span>
+</button>
+
+<button id="skipRouteTest" class="skip-route">
+  SKIP ROUTE TEST →
+</button>
+
+  <p class="warning">
+  <span class="age">19+</span>
+  <span class="warning-dot">·</span>
+  청소년 이용불가
+</p>
+
+  </main>
+
+
+  <!-- 미니게임 인트로 화면 -->
+<section class="game-intro" id="gameIntro">
+
+  <div class="intro-content">
+
+    <p class="intro-small">ROUTE TEST</p>
+
+    <h2>
+      당신의 취향을<br>
+      확인하시겠습니까?
+    </h2>
+
+    <div class="intro-line">
+      <span></span>
+      <i>◇</i>
+      <span></span>
+    </div>
+
+    <p class="intro-description">
+      몇 가지 선택을 통해<br>
+      당신에게 어울리는 공략 루트를 찾아드립니다.
+    </p>
+
+    <button id="beginGame">
+      START
+    </button>
+
+  </div>
+
+</section>
+<!-- ROUTE TEST : QUESTION 01 -->
+<!-- ROUTE TEST -->
+<section class="question-screen" id="questionScreen">
+
+  <div class="question-content">
+
+    <p class="question-number" id="questionNumber">
+      QUESTION 01 / 04
+    </p>
+
+    <h2 class="question-title" id="questionTitle">
+      처음 만난 사람에게<br>
+      가장 마음이 가는 순간은?
+    </h2>
+
+    <div class="question-line">
+      <span></span>
+      <i>◇</i>
+      <span></span>
+    </div>
+
+    <div class="choices" id="choices"></div>
+
+  </div>
+
+</section>
+
+<!-- ROUTE RESULT -->
+<section class="result-screen" id="resultScreen">
+
+  <div class="result-card">
+
+    <div class="result-image-wrap">
+      <img id="resultImage" src="" alt="Route Character">
+
+      <div class="result-image-shade"></div>
+    </div>
+
+    <div class="result-info">
+
+      <p class="result-label">YOUR ROUTE</p>
+
+      <div class="result-divider">
+        <span></span>
+        <i>◇</i>
+        <span></span>
+      </div>
+
+      <p class="result-role" id="resultRole">
+        CROWN PRINCE
+      </p>
+
+      <h2 class="result-name" id="resultName">
+        황태자 에드란ㄴ
+      </h2>
+
+      <p class="result-quote" id="resultQuote">
+        “사적인 감정보다 먼저 지켜야 할 것이 있습니다.”
+      </p>
+
+      <div class="route-match">
+        <span>ROUTE MATCH</span>
+        <strong id="routeMatch">87%</strong>
+      </div>
+
+      <button id="enterRoute">
+        <span>◇</span>
+        ENTER ROUTE
+        <span>◇</span>
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SYSTEM ERROR -->
+<section class="error-screen" id="errorScreen">
+
+  <div class="error-noise"></div>
+
+  <div class="error-content">
+
+    <p class="error-code">
+      SYSTEM ERROR
+    </p>
+
+    <h2 class="error-title">
+      해당 루트에 접근할 수 없습니다.
+    </h2>
+
+    <div class="error-divider">
+      <span></span>
+      <i>×</i>
+      <span></span>
+    </div>
+
+    <div class="error-data">
+
+      <p>
+        <span>ORIGINAL ROUTE</span>
+        <strong id="errorRoute">UNKNOWN</strong>
+      </p>
+
+      <p>
+        <span>ACCESS</span>
+        <strong class="error-red">DENIED</strong>
+      </p>
+
+      <p>
+        <span>ROUTE DATA</span>
+        <strong class="error-red">LOCKED</strong>
+      </p>
+
+      <p>
+        <span>SYNC STATUS</span>
+        <strong class="error-red">FAILED</strong>
+      </p>
+
+    </div>
+
+    <p class="error-message">
+      원작 데이터와 현재 세계의 동기화에 실패했습니다.
+    </p>
+
+    <button id="continueButton">
+      CONTINUE
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ROUTE SEARCH -->
+<section class="search-screen" id="searchScreen">
+
+  <div class="search-noise"></div>
+
+  <div class="search-content">
+
+    <p class="search-label">
+      SYSTEM RECOVERY
+    </p>
+
+    <div class="search-status" id="searchStatus">
+      RECONNECTING...
+    </div>
+
+    <div class="search-result" id="searchResult">
+
+  <p>
+    접근 가능한 루트 <span>4개</span>를 발견했습니다.
+  </p>
+
+  <p class="unknown-route">
+    + 미확인 데이터 1건
+  </p>
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- WORLD INTRO -->
+<section class="world-screen" id="worldScreen">
+
+  <!-- =========================
+       HERO / 로젠 제국
+  ========================== -->
+
+  <div class="world-bg"></div>
+  <div class="world-overlay"></div>
+
+  <div class="world-content">
+
+    <p class="world-label">
+      WORLD DATA / SYNCHRONIZED
+    </p>
+
+    <h2 class="world-title">
+      로젠 제국
+    </h2>
+
+    <p class="world-subtitle">
+      ROSEN EMPIRE · CAPITAL BELLOUA
+    </p>
+
+    <div class="world-divider">
+      <span></span>
+      <i>◇</i>
+      <span></span>
+    </div>
+
+    <p class="world-description">
+      황실과 귀족, 마탑과 신전.<br>
+      서로 다른 권력이 균형을 이루는 제국의 수도, 벨루아.
+    </p>
+
+    <p class="world-scroll">
+      SCROLL TO EXPLORE ↓
+    </p>
+
+  </div>
+
+
+  <!-- =========================
+       01 / THE EMPIRE
+  ========================== -->
+
+  <section class="empire-section">
+
+    <div class="empire-inner">
+
+      <div class="empire-heading">
+
+        <p class="section-number">
+          01 / THE EMPIRE
+        </p>
+
+        <h2>
+          하나의 제국,<br>
+          네 개의 권력.
+        </h2>
+
+        <p class="empire-intro">
+          로젠 제국의 질서는 어느 한 세력의 손에 놓여 있지 않다.
+          황실과 대귀족, 마탑과 신전은 서로를 필요로 하면서도
+          누구도 완전히 우위에 서지 못한 채 균형을 유지한다.
+        </p>
+
+      </div>
+
+
+      <div class="power-list">
+
+        <article class="power-item">
+
+          <span class="power-number">I</span>
+
+          <div>
+            <p class="power-en">IMPERIAL FAMILY</p>
+
+            <h3>황실</h3>
+
+            <p>
+              제국의 정치와 군사, 황위 계승을 중심으로
+              권력을 행사한다.
+            </p>
+          </div>
+
+        </article>
+
+
+       <article class="power-item">
+
+  <span class="power-number">II</span>
+
+  <div>
+    <p class="power-en">HIGH NOBILITY</p>
+
+    <h3>대귀족</h3>
+
+    <p>
+      광대한 영지와 재력을 기반으로
+      황실과 독립적인 영향력을 가진다.
+    </p>
+
+    <p class="noble-rank">
+      <span>황족</span>
+      <i>›</i>
+      공작
+      <i>›</i>
+      후작
+      <i>›</i>
+      백작
+      <i>›</i>
+      자작
+      <i>›</i>
+      남작
+    </p>
+
+  </div>
+
+</article>
+
+
+        <article class="power-item">
+
+          <span class="power-number">III</span>
+
+          <div>
+            <p class="power-en">MAGIC TOWER</p>
+
+            <h3>마탑</h3>
+
+            <p>
+              마법사와 마법 연구,
+              위험한 마법 유물의 관리 권한을 독점한다.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="power-item">
+
+          <span class="power-number">IV</span>
+
+          <div>
+            <p class="power-en">TEMPLE</p>
+
+            <h3>신전</h3>
+
+            <p>
+              신성력과 신탁을 관리하며
+              제국의 종교와 의례를 담당한다.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- =========================
+     02 / SOCIAL SEASON
+========================= -->
+
+<section class="season-section">
+
+  <div class="season-inner">
+
+    <!-- 상단 -->
+
+    <div class="season-heading">
+
+      <p class="season-number">
+        02 / SOCIAL SEASON
+      </p>
+
+      <h2>
+        벨루아의 사계절
+      </h2>
+
+      <div class="season-heading-bottom">
+
+        <p class="season-intro">
+          로젠 제국의 사교 시즌은 매년 봄에 시작해 겨울까지 이어진다.<br>
+          계절마다 황실 행사와 축제, 사교 모임이 열리며<br>
+          귀족들은 수도 벨루아와 각지의 영지를 오간다.
+        </p>
+
+        <p class="season-keywords">
+          MARRIAGE · SUCCESSION · REPUTATION
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- 4계절 카드 -->
+
+    <div class="season-grid">
+
+
+      <!-- SPRING -->
+
+      <article class="season-card">
+
+        <div class="season-card-top">
+
+          <div>
+            <span class="season-card-index">01</span>
+            <span class="season-card-month">03 — 05</span>
+          </div>
+
+          <p class="season-card-en">
+            SPRING
+          </p>
+
+        </div>
+
+       <h3>
+  <span class="season-ko">
+    봄 <span class="season-emoji">🌸</span>
+  </span>
+  개막과 첫인상
+</h3>
+
+        <p class="season-events">
+          개막무도회 · 데뷔탕트 · 봄 연회 · 꽃축제 · 경마대회
+        </p>
+
+        <p class="season-desc">
+          지방 귀족들이 벨루아에 입성하며 새로운 인맥과 혼담,
+          파벌이 형성된다. 초대와 첫인상, 초기 평판이 특히 중요한 시기.
+        </p>
+
+        <div class="original-story">
+
+          <span>ORIGINAL STORY</span>
+
+          <p>
+            개막무도회 독배 사건을 시작으로 마탑의 마력 이상,
+            신성력 이상 등 각 공략 루트의 초기 사건이 발생한다.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- SUMMER -->
+
+      <article class="season-card">
+
+        <div class="season-card-top">
+
+          <div>
+            <span class="season-card-index">02</span>
+            <span class="season-card-month">06 — 08</span>
+          </div>
+
+          <p class="season-card-en">
+            SUMMER
+          </p>
+
+        </div>
+
+        <h3>
+  <span class="season-ko">
+    여름 <span class="season-emoji">🌻</span>
+  </span>
+  휴양과 교류
+</h3>
+
+        <p class="season-events">
+          황실 별궁 · 호수축제 · 야간 가면무도회 · 휴양 영지
+        </p>
+
+        <p class="season-desc">
+          봄에 형성된 인맥과 혼담이 깊어진다.
+          장기 초대와 야간 행사가 늘어나며 사적인 교류가 많아지는 시기.
+        </p>
+
+        <div class="original-story">
+
+          <span>ORIGINAL STORY</span>
+
+          <p>
+            황실 내부자의 흔적이 드러나고 마력 이상이 심화된다.
+            각 루트의 사건 역시 본격적으로 얽히기 시작한다.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- AUTUMN -->
+
+      <article class="season-card season-autumn">
+
+        <div class="season-card-top">
+
+          <div>
+            <span class="season-card-index">03</span>
+            <span class="season-card-month">09 — 11</span>
+          </div>
+
+          <p class="season-card-en">
+            AUTUMN
+          </p>
+
+        </div>
+
+        <h3>
+  <span class="season-ko">
+    가을 <span class="season-emoji">🍁</span>
+  </span>
+  정치와 격변
+</h3>
+
+        <p class="season-events">
+          건국제 · 황실 사냥대회 · 마상경기 · 군사열병식 · 대연회
+        </p>
+
+        <p class="season-desc">
+          혼담과 동맹, 파벌의 결과가 표면화된다.
+          정치와 군부, 가문 사이의 경쟁이 가장 거세지는 시기.
+        </p>
+
+        <div class="original-story important-story">
+
+          <span>ORIGINAL STORY</span>
+
+          <p>
+            정쟁과 국경 분쟁, 금지 마법과 신탁 조작의 진상이 드러난다.
+          </p>
+
+          <p class="orsen-warning">
+            원작의 모든 루트에서<br>
+            <strong>오르센은 이 계절을 넘기지 못한다.</strong>
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- WINTER -->
+
+      <article class="season-card">
+
+        <div class="season-card-top">
+
+          <div>
+            <span class="season-card-index">04</span>
+            <span class="season-card-month">12 — 02</span>
+          </div>
+
+          <p class="season-card-en">
+            WINTER
+          </p>
+
+        </div>
+
+        <h3>
+  <span class="season-ko">
+    겨울 <span class="season-emoji">❄️</span>
+  </span>
+  결산과 폐막
+</h3>
+
+        <p class="season-events">
+          겨울 대무도회 · 신년 연회 · 황실 빙상제 · 폐막 연회
+        </p>
+
+        <p class="season-desc">
+          한 해 동안 이어진 혼담과 동맹, 파벌 관계가 확정된다.
+          귀족들은 사교 시즌의 마지막 결산을 맞는다.
+        </p>
+
+        <div class="original-story">
+
+          <span>ORIGINAL STORY</span>
+
+          <p>
+            암살과 국경 분쟁, 금지 마법과 신탁 사건의 배후가 드러나며
+            각 공략 루트는 최종 선택과 개인 엔딩으로 향한다.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- 하단 -->
+
+    <div class="season-footer">
+
+      <span>
+        SOCIAL SEASON · SPRING — WINTER
+      </span>
+
+      <p>
+        모든 행사에 참여할 필요는 없으며,
+        선택하지 않은 곳에서도 시간과 사건은 계속 흐른다.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     03 / CHARACTERS
+========================= -->
+
+<section class="character-section">
+
+  <div class="character-inner">
+
+    <!-- 상단 -->
+    <header class="character-heading">
+
+      <p class="character-section-number">
+        03 / CHARACTERS
+      </p>
+
+      <h2>두 번째 이야기의 주인공들</h2>
+
+      <p class="character-section-intro">
+        원작에서는 선택할 수 없었던 사람들.<br>
+        두 번째 사교 시즌에서 새로운 이야기가 시작된다.
+      </p>
+
+    </header>
+
+
+    <!-- =====================
+         01 / ASCEL
+    ====================== -->
+
+    <article class="character-profile">
+
+      <div class="character-image-wrap">
+        <img
+          src="images/ascel.webp"
+          alt="아셀"
+          class="character-image"
+        >
+
+        <span class="character-big-number">01</span>
+      </div>
+
+
+      <div class="character-content">
+
+        <p class="character-label">
+          01 / CHARACTER
+        </p>
+
+        <p class="character-role">
+          SECOND IMPERIAL PRINCE
+        </p>
+
+        <h3>아셀</h3>
+
+        <p class="character-name-en">
+          ASCEL
+        </p>
+
+        <p class="character-meta">
+          28 · 189CM · 제2황자
+        </p>
+
+        <p class="character-traits">
+          여유 · 능청 · 사교적 · 현실적 · 눈치 빠름
+        </p>
+
+        <p class="character-description">
+          중요한 것을 양보하는 데 익숙한 황자.<br>
+          원하는 것이 생겨도 없어도 된다며 쉽게 물러난다.<br>
+          그것이 자신의 욕망이었다는 사실을 깨닫는 것은 늘 조금 늦다.
+        </p>
+
+
+        <div class="character-detail">
+
+          <span>LOVE</span>
+
+          <p>
+            가벼운 호의와 농담에서 시작해,<br>
+            처음으로 양보하지 않는 관계.
+          </p>
+
+        </div>
+
+
+        <div class="character-detail">
+
+          <span>INTIMACY</span>
+
+          <p>
+            Soft Dom · Pleasure Dom · Brat Tamer · Spanking · Praise
+          </p>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- =====================
+         02 / ORSEN
+    ====================== -->
+
+    <article class="character-profile character-reverse">
+
+      <div class="character-image-wrap">
+        <img
+          src="images/orsen.webp"
+          alt="오르센"
+          class="character-image"
+        >
+
+        <span class="character-big-number">02</span>
+      </div>
+
+
+      <div class="character-content">
+
+        <p class="character-label">
+          02 / CHARACTER
+        </p>
+
+        <p class="character-role">
+          DUKE
+        </p>
+
+        <h3>오르센</h3>
+
+        <p class="character-name-en">
+          ORSEN
+        </p>
+
+        <p class="character-meta">
+          32 · 192CM · 공작
+        </p>
+
+        <p class="character-traits">
+          냉정 · 이성적 · 오만 · 신중 · 통제적
+        </p>
+
+        <p class="character-description">
+          제국의 균열을 누구보다 먼저 알아챈 공작.<br>
+          통제할 수 없는 파국보다 자신이 통제할 수 있는 균열을 택한다.<br>
+          필요하다면 무엇이든 비용으로 계산한다.<br>
+          자신의 목숨조차 예외는 아니다.
+        </p>
+
+
+        <div class="character-detail">
+
+          <span>LOVE</span>
+
+          <p>
+            시간과 자원을 내어주는 것에서 시작해,<br>
+            마침내 정보와 선택권까지 나누는 관계.
+          </p>
+
+        </div>
+
+
+        <div class="character-detail">
+
+          <span>INTIMACY</span>
+
+          <p>
+            Master · Stoic Dom · Cerebral Dom · Protocol · Control
+          </p>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- =====================
+         03 / MIREN
+    ====================== -->
+
+    <article class="character-profile">
+
+      <div class="character-image-wrap">
+        <img
+          src="images/miren.webp"
+          alt="미렌"
+          class="character-image"
+        >
+
+        <span class="character-big-number">03</span>
+      </div>
+
+
+      <div class="character-content">
+
+        <p class="character-label">
+          03 / CHARACTER
+        </p>
+
+        <p class="character-role">
+          BLACK MAGE
+        </p>
+
+        <h3>미렌</h3>
+
+        <p class="character-name-en">
+          MIREN
+        </p>
+
+        <p class="character-meta">
+          27 · 188CM · 흑마법사
+        </p>
+
+        <p class="character-traits">
+          순수 · 밝음 · 호기심 · 솔직 · 질문이 많음
+        </p>
+
+        <p class="character-description">
+          위험한 흑마법 때문에 스스로 마탑 지하에 머물러 온 마법사.<br>
+          세상에 대한 지식은 많지만 직접 겪어본 것은 거의 없다.<br>
+          사람의 마음과 경계조차 처음에는 이해해야 할 지식에 가깝다.<br>
+          그래서 그는 무엇이든 묻는다. 가끔은 조금 위험한 것까지.
+        </p>
+
+
+        <div class="character-detail">
+
+          <span>LOVE</span>
+
+          <p>
+            바깥세상을 향한 호기심에서 시작해,<br>
+            점차 세상이 아니라 당신 자체를 궁금해하는 관계.
+          </p>
+
+        </div>
+
+
+        <div class="character-detail">
+
+          <span>INTIMACY</span>
+
+          <p>
+            Switch · Sensation Play · Sensory Overload
+          </p>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <!-- =====================
+         04 / ELOY
+    ====================== -->
+
+    <article class="character-profile character-reverse">
+
+      <div class="character-image-wrap">
+        <img
+          src="images/eloy.webp"
+          alt="엘로이"
+          class="character-image"
+        >
+
+        <span class="character-big-number">04</span>
+      </div>
+
+
+      <div class="character-content">
+
+        <p class="character-label">
+          04 / CHARACTER
+        </p>
+
+        <p class="character-role">
+          SAINT
+        </p>
+
+        <h3>엘로이</h3>
+
+        <p class="character-name-en">
+          ELOY
+        </p>
+
+        <p class="character-meta">
+          26 · 187CM · 성자
+        </p>
+
+        <p class="character-traits">
+          온화 · 다정 · 담담 · 솔직 · 헌신적
+        </p>
+
+        <p class="character-description">
+          강한 신성력을 타고난 신전의 성자.<br>
+          타인의 선택은 존중하면서도 자신의 희생과 고통만큼은<br>
+          너무 쉽게 당연한 것으로 받아들인다.<br>
+          싫다고 말하는 법보다 괜찮다고 말하는 법을 먼저 배운 사람.
+        </p>
+
+
+        <div class="character-detail">
+
+          <span>LOVE</span>
+
+          <p>
+            당신을 돌보는 것에서 시작해,<br>
+            처음으로 자신의 욕구와 거절까지 말하게 되는 관계.
+          </p>
+
+        </div>
+
+
+        <div class="character-detail">
+
+          <span>INTIMACY</span>
+
+          <p>
+            Protector Dom · Service Top · Size Kink · Pinning
+          </p>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+ <!-- =====================
+     05 / CLASSIFIED
+====================== -->
+
+<article class="classified-profile">
+
+  <div class="classified-top">
+
+    <p class="character-label">
+      05 / CLASSIFIED
+    </p>
+
+    <span class="classified-status">
+      ACCESS RESTRICTED
+    </span>
+
+  </div>
+
+
+  <div class="classified-center">
+
+    <p class="classified-en">
+      ARCHIVE 00
+    </p>
+
+    <h3>
+      기록 잠금
+    </h3>
+
+    <div class="classified-line"></div>
+
+    <p class="classified-record">
+      FOUNDING RECORD
+    </p>
+
+    <p class="classified-kor">
+      건국 기록 · 열람 제한
+    </p>
+
+
+    <div class="classified-data">
+
+      <p>
+        <span>신원</span>
+        확인 불가
+      </p>
+
+      <p>
+        <span>소속</span>
+        확인 불가
+      </p>
+
+      <p>
+        <span>기록</span>
+        일부 데이터 삭제
+      </p>
+
+    </div>
+
+
+    <p class="classified-notice">
+      일부 기록이 의도적으로 삭제되어 있습니다.
+    </p>
+
+
+    <button
+      class="classified-open"
+      id="openClassified"
+      type="button"
+    >
+      FILE OPEN
+      <small>파일 열람</small>
+    </button>
+
+  </div>
+
+</article>
+
+
+<!-- =====================
+     ROHAR / HIDDEN FILE
+====================== -->
+
+<section
+  class="lohar-secret"
+  id="roharProfile"
+>
+
+  <div class="lohar-secret-inner">
+
+    <div class="lohar-unlocked">
+      <span>ARCHIVE 00 / FOUNDING RECORD</span>
+      <span>DECLASSIFIED</span>
+    </div>
+
+
+    <div class="lohar-recovery">
+
+      <p class="lohar-status">
+        [ DECLASSIFIED ]
+      </p>
+
+      <p class="lohar-recovery-text">
+        삭제된 기록을 복구했습니다.
+      </p>
+
+    </div>
+
+
+    <div class="lohar-title-area">
+
+      <p class="lohar-role">
+        로젠 제국 초대 황제
+      </p>
+
+      <h2>
+        로하르
+      </h2>
+
+      <p class="lohar-en">
+        ROHAR
+      </p>
+
+      <div class="lohar-meta">
+        외형 30대 전후 · 190CM · 초대 황제
+      </div>
+
+    </div>
+
+
+    <p class="lohar-record">
+      제국을 세운 자는 죽었다.<br>
+      적어도 역사에는 그렇게 기록되어 있다.
+    </p>
+
+
+    <div class="lohar-image">
+
+      <img
+        src="images/lohar-secret.webp"
+        alt="로하르 건국 기록"
+      >
+
+      <span class="lohar-image-number">
+        00
+      </span>
+
+    </div>
+
+
+    <div class="lohar-profile">
+
+      <div class="lohar-profile-text">
+
+        <p class="lohar-profile-number">
+          00 / CHARACTER
+        </p>
+
+        <p class="lohar-profile-role">
+          FIRST EMPEROR
+        </p>
+
+        <h2>
+          로하르
+        </h2>
+
+        <p class="lohar-profile-en">
+          ROHAR
+        </p>
+
+        <p class="lohar-profile-meta">
+          외형 30대 전후 · 190CM · 초대 황제
+        </p>
+
+        <p class="lohar-profile-keywords">
+          느긋 · 태평 · 현실적 · 뻔뻔 · 관찰력
+        </p>
+
+
+        <div class="lohar-profile-desc">
+
+          <p>
+            수백 년 동안 수많은 관계의 끝을 지켜본 사람.
+          </p>
+
+          <p>
+            사랑도 애착도 자연스럽게 받아들이지만,
+            모든 관계에는 언젠가 끝이 있다고 생각한다.
+          </p>
+
+          <p>
+            그래서 붙잡지 않는다.
+            함께할 미래 역시 계획하지 않는다.
+          </p>
+
+        </div>
+
+
+        <div class="lohar-profile-section">
+
+          <span>LOVE</span>
+
+          <p>
+            호감과 애정을 숨기지 않는 것에서 시작해,<br>
+            처음으로 함께할 미래를 상상하고 약속하는 관계.
+          </p>
+
+        </div>
+
+
+        <div class="lohar-profile-section">
+
+          <span>INTIMACY</span>
+
+          <p class="lohar-profile-intimacy">
+            Switch · Pleasure Dom · Primal · Scent
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="lohar-profile-image">
+
+        <img
+          src="images/rohar.webp"
+          alt="로하르"
+        >
+
+        <span>00</span>
+
+      </div>
+
+    </div>
+
+
+    <div class="classified-lock">
+
+      <span>
+        FOUNDING RECORD
+      </span>
+
+      <p>
+        건국 기록 · 추가 열람 권한 없음
+      </p>
+
+    </div>
+
+
+    <p class="lohar-footer">
+      FOUNDING RECORD · ARCHIVE 00
+    </p>
+
+  </div>
+
+</section>
+
+</section>
+
+
+<!-- 화면 전환용 암전 -->
+<div class="fade-overlay" id="fadeOverlay"></div>
+
+
+<script src="script.js"></script>
+
+<script>
+  const openButton = document.getElementById('openClassified');
+  const classifiedCard = document.querySelector('.classified-profile');
+  const roharProfile = document.getElementById('roharProfile');
+
+  if (openButton && classifiedCard && roharProfile) {
+
+    openButton.addEventListener('click', () => {
+
+      /* 잠금 카드 제거 */
+      classifiedCard.classList.add('is-opened');
+
+      /* 로하르 파일 공개 */
+      roharProfile.classList.add('is-open');
+
+      /* 공개된 파일로 부드럽게 이동 */
+      setTimeout(() => {
+        roharProfile.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 100);
+
+    });
+
+  }
+</script>
+
+</body>
+</html>

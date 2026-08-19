@@ -193,6 +193,11 @@ let finalChoice = null;
 
 startButton.addEventListener("click", () => {
 
+  // BGM 시작
+  const bgm = document.getElementById("bgm");
+  bgm.volume = 0.6;
+  bgm.play();
+
   fadeOverlay.classList.add("active");
 
   setTimeout(() => {
@@ -207,7 +212,6 @@ startButton.addEventListener("click", () => {
   }, 800);
 
 });
-
 /* =========================
    ROUTE TEST SKIP
 ========================= */
